@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockfox: LibreWolf's privacy with Zen's design, for Linux</title>
+<meta name="description" content="Rockfox is a Linux browser that puts LibreWolf's privacy hardening inside Zen Browser's minimal interface: vertical tabs, Spaces and split view, with telemetry off at the source.">
+<link rel="canonical" href="https://rockfoxproject.com/browser">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/main.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rockfoxproject">
+<meta property="og:title" content="Rockfox: LibreWolf's privacy with Zen's design">
+<meta property="og:description" content="A Linux browser with vertical tabs, Spaces and split view on the outside, and a hardened, telemetry-free build on the inside.">
+<meta property="og:url" content="https://rockfoxproject.com/browser">
+<meta property="og:image" content="https://rockfoxproject.com/assets/img/og-browser.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Rockfox fox logo with the line: LibreWolf's privacy with Zen's design">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rockfox: LibreWolf's privacy with Zen's design">
+<meta name="twitter:description" content="A Linux browser with vertical tabs, Spaces and split view on the outside, and a hardened, telemetry-free build on the inside.">
+<meta name="twitter:image" content="https://rockfoxproject.com/assets/img/og-browser.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://rockfoxproject.com/browser#app",
+      "name": "Rockfox",
+      "description": "A Linux browser that puts LibreWolf's privacy hardening inside Zen Browser's minimal interface.",
+      "url": "https://rockfoxproject.com/browser",
+      "image": "https://rockfoxproject.com/assets/img/logo-640.webp",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Linux",
+      "processorRequirements": "x86_64",
+      "datePublished": "2026-12-08",
+      "downloadUrl": "https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.linux-x86_64.tar.xz",
+      "installUrl": "https://rockfoxproject.com/browser#install",
+      "license": "https://www.mozilla.org/MPL/2.0/",
+      "isAccessibleForFree": true,
+      "sameAs": ["https://github.com/Rockfoxproject/rockfoxbrowser"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "@id": "https://rockfoxproject.com/#org", "name": "Rockfoxproject", "url": "https://rockfoxproject.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Rockfoxproject", "item": "https://rockfoxproject.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Rockfox", "item": "https://rockfoxproject.com/browser" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="browser">
+<!--#header-->
+<main id="main">
+  <section class="hero hero-product wrap" aria-labelledby="title">
+    <div class="logo-stage logo-stage-sm" data-tilt>
+      <div class="logo-glow" aria-hidden="true"></div>
+      <div class="logo-tilt">
+        <img class="logo" src="/assets/img/logo-640.webp" alt="Rockfox logo" width="640" height="640" fetchpriority="high">
+        <span class="logo-glare" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="eyebrow" data-reveal>Early pre-release · Linux x86_64</p>
+    <h1 id="title" data-reveal>Rockfox</h1>
+    <p class="lede" data-reveal>LibreWolf's privacy with Zen's design.</p>
+    <div class="cmd" data-reveal>
+      <code id="cmd-install">curl -fsSL https://raw.githubusercontent.com/Rockfoxproject/rockfoxbrowser/main/install.sh | sh</code>
+      <button class="copy" type="button" data-copy="cmd-install">Copy</button>
+    </div>
+    <p class="note" data-reveal>Run it in a terminal. It installs Rockfox in your home folder and adds it to your application menu, with no root needed.</p>
+    <p class="actions" data-reveal>
+      <a class="btn" href="#install">Other ways to install</a>
+      <a class="btn btn-ghost" href="https://github.com/Rockfoxproject/rockfoxbrowser">Source on GitHub<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </p>
+  </section>
+
+  <section class="statement wrap" aria-label="In short">
+    <p data-words>Vertical tabs, Spaces and split view on the outside. A hardened, telemetry-free build on the inside.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="why">
+    <h2 id="why" data-reveal>Why you'll like it</h2>
+    <div class="numbers">
+      <p data-reveal><strong>300+</strong><span>LibreWolf privacy and hardening settings applied</span></p>
+      <p data-reveal><strong>7</strong><span>patches to Firefox's own source code</span></p>
+    </div>
+    <ul class="features">
+      <li data-reveal><h3>Zen's design</h3><p>Vertical tabs, Spaces, split view, Glance and a clean, minimal look.</p></li>
+      <li data-reveal><h3>LibreWolf's privacy</h3><p>Over 300 privacy and hardening settings, plus 7 patches to Firefox's own source code.</p></li>
+      <li data-reveal><h3>Telemetry off at the source</h3><p>It is turned off when the browser is compiled, not just in the settings.</p></li>
+      <li data-reveal><h3>Tracking blocked</h3><p>Strict tracking protection and fingerprinting protection, with no prefetching or speculative connections behind your back.</p></li>
+      <li data-reveal><h3>Made for every day</h3><p>WebGL is on, the password manager works, your tabs and logins survive a restart, and the Fire button wipes everything in one click.</p></li>
+      <li data-reveal><h3>Updates you can trust</h3><p>Rockfox updates itself, only from the repository's releases, signed with the project's own key.</p></li>
+      <li data-reveal><h3>Built in the open</h3><p>Every build is made by public GitHub Actions workflows from the code in the repository.</p></li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="privacy">
+    <h2 id="privacy" data-reveal>Privacy, in practice</h2>
+    <ul class="checks">
+      <li data-reveal>Strict tracking and content blocking out of the box.</li>
+      <li data-reveal>No Safe Browsing lookups, so the sites you visit are not checked against Google's lists.</li>
+      <li data-reveal>No captive portal or connectivity checks, and no search engine or region updates.</li>
+      <li data-reveal>No link prefetching or speculative connections.</li>
+      <li data-reveal>Hovering over a tab does not make the browser look up that site's address.</li>
+      <li data-reveal>Location lookups go to <a href="https://beacondb.net">BeaconDB</a>, not to Google.</li>
+      <li data-reveal>OpenH264 and Widevine are off until you want them.</li>
+      <li data-reveal>A lighter fingerprinting protection that keeps websites working.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="good-to-know">
+    <h2 id="good-to-know" data-reveal>Good to know</h2>
+    <ul class="plain">
+      <li data-reveal>Rockfox is an early pre-release and has had no independent security review.</li>
+      <li data-reveal>Safe Browsing is off, as in LibreWolf. That keeps your browsing away from Google, and it also means no warning for known phishing and malware sites.</li>
+      <li data-reveal>Syncing Spaces is the only sync. It uses a Firefox account, so your browser talks to Mozilla's servers if you sign in.</li>
+      <li data-reveal>uBlock Origin is installed on first run from Mozilla's add-ons site. It is not bundled, and it downloads its own filter lists.</li>
+      <li data-reveal>The servers Rockfox contacts are listed in the <a href="https://github.com/Rockfoxproject/rockfoxbrowser#network-activity">network activity</a> section of the README.</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="install" aria-labelledby="install-title">
+    <h2 id="install-title" data-reveal>Install</h2>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <h3>Install</h3>
+        <p>Run this in a terminal. No root needed.</p>
+        <div class="cmd">
+          <code id="cmd-install-2">curl -fsSL https://raw.githubusercontent.com/Rockfoxproject/rockfoxbrowser/main/install.sh | sh</code>
+          <button class="copy" type="button" data-copy="cmd-install-2">Copy</button>
+        </div>
+        <p class="muted">Rockfox updates itself.</p>
+      </div>
+      <div class="step" data-reveal>
+        <h3>Remove</h3>
+        <p>The same command with one extra part at the end.</p>
+        <div class="cmd">
+          <code id="cmd-uninstall">curl -fsSL https://raw.githubusercontent.com/Rockfoxproject/rockfoxbrowser/main/install.sh | sh -s -- --uninstall</code>
+          <button class="copy" type="button" data-copy="cmd-uninstall">Copy</button>
+        </div>
+        <p class="muted">Your profile in <code>~/.rockfox</code> is kept.</p>
+      </div>
+      <div class="step" data-reveal>
+        <h3>By hand</h3>
+        <p>Download the archive, extract it and run <code>rockfox</code>.</p>
+        <p><a class="btn" href="https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.linux-x86_64.tar.xz">Download .tar.xz<svg class="arrow arrow-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+        <p class="muted">Linux x86_64. All versions are on the <a href="https://github.com/Rockfoxproject/rockfoxbrowser/releases">releases page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="credits">
+    <h2 id="credits" data-reveal>Credits</h2>
+    <div class="prose">
+      <p data-reveal>Rockfox exists thanks to the <a href="https://github.com/zen-browser/desktop">Zen Browser</a> and <a href="https://librewolf.net">LibreWolf</a> teams and to Mozilla's Firefox. Six of the patches to Firefox's source and the list of privacy settings come from LibreWolf.</p>
+      <p data-reveal>Rockfox is free software under the <a href="https://www.mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>, the same as Zen and Firefox. Report bugs in the <a href="https://github.com/Rockfoxproject/rockfoxbrowser/issues">issues</a>, and security problems as described in <a href="https://github.com/Rockfoxproject/rockfoxbrowser/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+    </div>
+  </section>
+</main>
+<!--#footer-->
+</body>
+</html>
