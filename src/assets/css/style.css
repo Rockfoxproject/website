@@ -369,6 +369,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+  max-width: 720px;
   margin-top: 30px;
 }
 .pills a {
@@ -388,6 +389,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .pills a:hover { background: var(--surface-hover); transform: translateY(-1px); }
 .pills .arrow { color: var(--muted); width: 0.9em; height: 0.9em; }
 .pills .mail { color: var(--muted); }
+.pills .heart { width: 1em; height: 1em; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 
 /* Feed */
 
