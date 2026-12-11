@@ -13,7 +13,7 @@ Edit [`projects.json`](projects.json) (GitHub's web editor is fine). Each projec
   "url": "/browser",
   "icon": "/assets/img/logo-128.webp",
   "date": "2026-12-08",
-  "label": "Pre-release"
+  "label": "Beta version"
 }
 ```
 

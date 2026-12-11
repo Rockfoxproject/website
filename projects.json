@@ -2,11 +2,11 @@
   "projects": [
     {
       "name": "Rockfox",
-      "summary": "A Linux browser with LibreWolf's privacy and Zen's design. Early pre-release.",
+      "summary": "Linux browser based on Zen Browser, with LibreWolf's privacy hardening.",
       "url": "/browser",
       "icon": "/assets/img/logo-128.webp",
       "date": "2026-12-08",
-      "label": "Pre-release"
+      "label": "Beta version"
     }
   ]
 }

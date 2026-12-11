@@ -16,43 +16,6 @@
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('in'));
 
-  // Words that light up while scrolling
-  const blocks = reduce.matches ? [] : [...document.querySelectorAll('[data-words]')].map((p) => {
-    const text = p.textContent.trim();
-    const sr = document.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = text;
-    const vis = document.createElement('span');
-    vis.setAttribute('aria-hidden', 'true');
-    const words = text.split(/\s+/).map((w, i, all) => {
-      const s = document.createElement('span');
-      s.className = 'w';
-      s.textContent = w;
-      vis.append(s, i < all.length - 1 ? ' ' : '');
-      return s;
-    });
-    p.replaceChildren(sr, vis);
-    p.classList.add('words');
-    return { p, words };
-  });
-  let wordsQueued = false;
-  const paintWords = () => {
-    wordsQueued = false;
-    const vh = innerHeight;
-    for (const { p, words } of blocks) {
-      const r = p.getBoundingClientRect();
-      const progress = (vh * 0.88 - r.top) / (vh * 0.5 + r.height * 0.5);
-      const lit = Math.round(Math.max(0, Math.min(1, progress)) * words.length);
-      words.forEach((w, i) => w.classList.toggle('on', i < lit));
-    }
-  };
-  if (blocks.length) {
-    const queue = () => { if (!wordsQueued) { wordsQueued = true; requestAnimationFrame(paintWords); } };
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    paintWords();
-  }
-
   // Logo that tilts toward the cursor
   for (const stage of document.querySelectorAll('[data-tilt]')) {
     const el = stage.querySelector('.logo-tilt');

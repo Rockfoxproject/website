@@ -56,7 +56,7 @@ function feedHtml(projects) {
 <a class="card" href="${esc(p.url)}"${linkAttrs(p.url)}>
 ${icon(p, 56)}
 <div class="card-body">
-<div class="card-top"><h3>${esc(p.name)}</h3>${p.label ? `<span class="tag">${esc(p.label)}</span>` : ''}</div>
+<div class="card-top"><h3>${esc(p.name)}</h3>${p.label ? `<span class="beta">${esc(p.label)}</span>` : ''}</div>
 ${p.summary ? `<p class="card-text">${esc(p.summary)}</p>` : ''}
 ${p.date ? `<time datetime="${p.date}">${formatDate(p.date)}</time>` : ''}
 </div>
