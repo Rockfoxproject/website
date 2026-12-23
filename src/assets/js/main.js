@@ -16,6 +16,27 @@
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('in'));
 
+  // Sun and moon button. The choice is deliberately not stored anywhere.
+  const themeBtn = document.querySelector('.theme-btn');
+  if (themeBtn) {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    const current = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
+    const sync = () => {
+      const theme = current();
+      themeBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+      metas.forEach((m) => { m.content = theme === 'dark' ? '#000000' : '#ffffff'; });
+    };
+    themeBtn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      const apply = () => { root.dataset.theme = next; sync(); };
+      if (document.startViewTransition && !reduce.matches) document.startViewTransition(apply);
+      else apply();
+    });
+    system.addEventListener('change', () => { delete root.dataset.theme; sync(); });
+    sync();
+  }
+
   // Logo that tilts toward the cursor
   for (const stage of document.querySelectorAll('[data-tilt]')) {
     const el = stage.querySelector('.logo-tilt');
@@ -53,7 +74,8 @@
   // Liquid glass bar: squishes under the cursor with a spring
   const bar = document.querySelector('.bar');
   if (bar) {
-    let s = 0, v = 0, speed = 0, hover = false, raf = 0, prev = 0, lastX = 0, lastT = 0;
+    const header = bar.parentElement;
+    let ox = 0, s = 0, v = 0, speed = 0, hover = false, raf = 0, prev = 0, lastX = 0, lastT = 0;
     const step = (t) => {
       const dt = Math.min(0.032, (t - prev) / 1000 || 0.016);
       prev = t;
@@ -63,6 +85,10 @@
       s += v * dt;
       bar.style.setProperty('--sx', (1 + s * 0.45).toFixed(4));
       bar.style.setProperty('--sy', (1 - s).toFixed(4));
+      // The theme button moves with the edge of the bar next to it
+      const width = bar.offsetWidth, origin = ox || width / 2;
+      header.style.setProperty('--push-l', `${(origin * s * 0.45).toFixed(2)}px`);
+      header.style.setProperty('--push-r', `${((width - origin) * s * 0.45).toFixed(2)}px`);
       if (Math.abs(target - s) > 1e-4 || Math.abs(v) > 1e-3) raf = requestAnimationFrame(step);
       else raf = 0;
     };
@@ -74,6 +100,7 @@
     const track = (e) => {
       const r = bar.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * bar.offsetWidth;
+      ox = x;
       bar.style.setProperty('--ox', `${x.toFixed(1)}px`);
       bar.style.setProperty('--mx', `${x.toFixed(1)}px`);
       if (lastT) speed = Math.max(speed, Math.abs(e.clientX - lastX) / Math.max(1, e.timeStamp - lastT) * 1000);

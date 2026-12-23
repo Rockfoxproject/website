@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rockfox browser for Linux</title>
-<meta name="description" content="Rockfox is a Linux browser that combines the design of Zen Browser with the privacy hardening of LibreWolf. Open source, free, and installed without root.">
+<title>Rockfox browser for Linux and Windows</title>
+<meta name="description" content="Rockfox is a free, open-source browser for Linux and Windows that combines the design of Zen Browser with the privacy hardening of LibreWolf.">
 <link rel="canonical" href="https://rockfoxproject.com/browser">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
@@ -17,8 +17,8 @@
 <script src="/assets/js/main.js" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rockfoxproject">
-<meta property="og:title" content="Rockfox browser for Linux">
-<meta property="og:description" content="A Linux browser that combines the design of Zen Browser with the privacy hardening of LibreWolf.">
+<meta property="og:title" content="Rockfox browser for Linux and Windows">
+<meta property="og:description" content="A browser for Linux and Windows that combines the design of Zen Browser with the privacy hardening of LibreWolf.">
 <meta property="og:url" content="https://rockfoxproject.com/browser">
 <meta property="og:image" content="https://rockfoxproject.com/assets/img/og-browser.png">
 <meta property="og:image:width" content="1200">
@@ -26,8 +26,8 @@
 <meta property="og:image:alt" content="The Rockfox fox logo and the word Rockfox">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rockfox browser for Linux">
-<meta name="twitter:description" content="A Linux browser that combines the design of Zen Browser with the privacy hardening of LibreWolf.">
+<meta name="twitter:title" content="Rockfox browser for Linux and Windows">
+<meta name="twitter:description" content="A browser for Linux and Windows that combines the design of Zen Browser with the privacy hardening of LibreWolf.">
 <meta name="twitter:image" content="https://rockfoxproject.com/assets/img/og-browser.png">
 <script type="application/ld+json">
 {
@@ -37,14 +37,17 @@
       "@type": "SoftwareApplication",
       "@id": "https://rockfoxproject.com/browser#app",
       "name": "Rockfox",
-      "description": "A Linux browser that puts LibreWolf's privacy hardening inside Zen Browser's minimal interface.",
+      "description": "A browser for Linux and Windows that puts LibreWolf's privacy hardening inside Zen Browser's minimal interface.",
       "url": "https://rockfoxproject.com/browser",
       "image": "https://rockfoxproject.com/assets/img/logo-640.webp",
       "applicationCategory": "BrowserApplication",
-      "operatingSystem": "Linux",
+      "operatingSystem": "Linux, Windows 10, Windows 11",
       "processorRequirements": "x86_64",
       "datePublished": "2026-12-08",
-      "downloadUrl": "https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.linux-x86_64.tar.xz",
+      "downloadUrl": [
+        "https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.linux-x86_64.tar.xz",
+        "https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.win-x86_64.installer.exe"
+      ],
       "installUrl": "https://rockfoxproject.com/browser#install",
       "license": "https://www.mozilla.org/MPL/2.0/",
       "isAccessibleForFree": true,
@@ -77,7 +80,8 @@
     <p class="beta" data-reveal>Beta version</p>
     <h1 id="title" data-reveal>Rockfox</h1>
     <p class="actions" data-reveal>
-      <a class="btn" href="#install">Install</a>
+      <a class="btn" href="#install">Install on Linux</a>
+      <a class="btn" href="#windows">Install on Windows</a>
       <a class="btn btn-ghost" href="https://github.com/Rockfoxproject/rockfoxbrowser">Source on GitHub<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </p>
   </section>
@@ -90,7 +94,7 @@
   </section>
 
   <section class="section wrap" id="install" aria-labelledby="install-title">
-    <h2 id="install-title" data-reveal>Install</h2>
+    <h2 id="install-title" data-reveal>Install for Linux</h2>
     <div class="steps">
       <div class="step" data-reveal>
         <h3>Install</h3>
@@ -115,6 +119,20 @@
         <p>Download the archive, extract it and run <code>rockfox</code>.</p>
         <p><a class="btn" href="https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.linux-x86_64.tar.xz">Download .tar.xz<svg class="arrow arrow-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
         <p class="muted">Linux x86_64. All versions are on the <a href="https://github.com/Rockfoxproject/rockfoxbrowser/releases">releases page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="windows" aria-labelledby="windows-title">
+    <h2 id="windows-title" data-reveal>Install for Windows</h2>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <p>For Windows 10 and 11, x86_64. The installer needs no administrator rights. With the ZIP there is nothing to install: extract it and run <code>rockfox.exe</code>.</p>
+        <div class="downloads">
+          <a class="btn" href="https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.win-x86_64.installer.exe">Download installer (.exe)<svg class="arrow arrow-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="btn" href="https://github.com/Rockfoxproject/rockfoxbrowser/releases/latest/download/rockfox.win-x86_64.zip">Download portable (.zip)<svg class="arrow arrow-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <p class="fineprint">Unfortunately, Windows SmartScreen may show a warning for now. We are working to fix it: just click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
       </div>
     </div>
   </section>

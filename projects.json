@@ -2,7 +2,7 @@
   "projects": [
     {
       "name": "Rockfox",
-      "summary": "Linux browser based on Zen Browser, with LibreWolf's privacy hardening.",
+      "summary": "Browser for Linux and Windows, built on Zen Browser and LibreWolf.",
       "url": "/browser",
       "icon": "/assets/img/logo-128.webp",
       "date": "2026-12-08",
