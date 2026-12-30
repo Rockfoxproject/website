@@ -56,7 +56,7 @@ const snapshot = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) 
   const p = join(dir, e.name);
   return e.isDirectory() ? snapshot(p) : [`${p}:${statSync(p).mtimeMs}:${statSync(p).size}`];
 });
-const state = () => [...snapshot('src'), ...['projects.json', 'build.mjs'].map((f) => `${f}:${statSync(f).mtimeMs}`)].join('|');
+const state = () => [...snapshot('src'), ...snapshot('legal'), ...['projects.json', 'build.mjs'].map((f) => `${f}:${statSync(f).mtimeMs}`)].join('|');
 let last = state();
 setInterval(() => {
   let now;

@@ -1,14 +1,20 @@
-// Builds src/ into dist/: fills in partials and the projects from projects.json,
-// fingerprints CSS/JS for long-term caching and writes sitemap.xml.
+// Builds src/ into dist/: fills in partials and the projects from projects.json, turns the
+// Markdown files in legal/ into pages, fingerprints CSS/JS and writes sitemap.xml.
 // No dependencies. Run with: node build.mjs
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
 
 const SITE = 'https://rockfoxproject.com';
 const SRC = 'src';
 const OUT = 'dist';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const LEGAL = [
+  { md: 'terms.md', out: 'terms.html', image: 'og-home.png', description: 'The general terms for the website, projects and software of Rockfoxproject.' },
+  { md: 'privacy.md', out: 'privacy.html', image: 'og-home.png', description: 'How Rockfoxproject handles data on its website and when you contact it.' },
+  { md: 'rockfox-browser-terms.md', out: 'browser/terms.html', image: 'og-browser.png', description: 'The terms for Rockfox, the web browser made by Rockfoxproject.' },
+  { md: 'rockfox-browser-privacy.md', out: 'browser/privacy.html', image: 'og-browser.png', description: 'The privacy policy of Rockfox, the web browser made by Rockfoxproject.' },
+];
 
 const fail = (msg) => { console.error(`build failed: ${msg}`); process.exit(1); };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -65,6 +71,71 @@ ${ARROW}
 </li>`).join('\n');
 }
 
+// A small Markdown subset: headings, paragraphs, lists, bold, italic, code and links.
+function inline(text, where) {
+  const marks = /\[([^\]]+)\]\(([^)\s]+)\)|<([^\s<>@]+@[^\s<>@]+)>|<(https?:\/\/[^\s<>]+)>|\*\*(.+?)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*|`([^`]+)`/g;
+  let out = '';
+  let last = 0;
+  for (const m of text.matchAll(marks)) {
+    const [all, label, url, mail, auto, bold, italic, code] = m;
+    out += esc(text.slice(last, m.index));
+    last = m.index + all.length;
+    if (label) {
+      if (!/^(https?:\/\/|mailto:|\/(?!\/)|#)/.test(url)) fail(`${where}: this link is not allowed: ${url}`);
+      out += `<a href="${esc(url)}">${inline(label, where)}</a>`;
+    } else if (mail) out += `<a href="mailto:${esc(mail)}">${esc(mail)}</a>`;
+    else if (auto) out += `<a href="${esc(auto)}">${esc(auto)}</a>`;
+    else if (bold) out += `<strong>${inline(bold, where)}</strong>`;
+    else if (italic) out += `<em>${inline(italic, where)}</em>`;
+    else out += `<code>${esc(code)}</code>`;
+  }
+  return out + esc(text.slice(last));
+}
+
+function markdown(source, where) {
+  const blocks = [];
+  let open = null;
+  for (const line of source.replace(/\r\n?/g, '\n').split('\n')) {
+    if (!line.trim()) { open = null; continue; }
+    if (/^\s*(```|~~~|>|\||!\[|#{4})|^\s+([-*+]|\d+\.)\s|^(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) fail(`${where}: this Markdown is not supported: ${line.trim()}`);
+    const heading = line.match(/^(#{1,3})\s+(.*)$/);
+    const item = line.match(/^(?:([-*+])|\d+\.)\s+(.*)$/);
+    if (heading) { blocks.push({ tag: `h${heading[1].length}`, text: heading[2].trim() }); open = null; }
+    else if (item) {
+      const tag = item[1] ? 'ul' : 'ol';
+      if (open?.tag !== tag) blocks.push(open = { tag, items: [] });
+      open.items.push(item[2].trim());
+    } else if (open?.items) open.items[open.items.length - 1] += ` ${line.trim()}`;
+    else if (open) open.text += ` ${line.trim()}`;
+    else blocks.push(open = { tag: 'p', text: line.trim() });
+  }
+  return blocks;
+}
+
+function buildLegal() {
+  const template = readFileSync(join(SRC, 'partials', 'legal.html'), 'utf8');
+  for (const page of LEGAL) {
+    const where = `legal/${page.md}`;
+    if (!existsSync(where)) fail(`${where} not found`);
+    const blocks = markdown(readFileSync(where, 'utf8'), where);
+    const name = blocks[0]?.tag === 'h1' ? blocks[0].text : fail(`${where} must start with a "# Title" line`);
+    const body = blocks.map((b) => {
+      if (b.items) return `<${b.tag}>\n${b.items.map((i) => `<li>${inline(i, where)}</li>`).join('\n')}\n</${b.tag}>`;
+      const cls = b.text.startsWith('Last updated:') ? ' class="updated"' : '';
+      return `<${b.tag}${cls}>${inline(b.text, where)}</${b.tag}>`;
+    }).join('\n');
+    const values = {
+      title: esc(name.includes('Rockfoxproject') ? name : `${name} · Rockfoxproject`),
+      description: esc(page.description),
+      url: `${SITE}/${page.out.replace(/\.html$/, '')}`,
+      image: `${SITE}/assets/img/${page.image}`,
+      body,
+    };
+    mkdirSync(join(OUT, dirname(page.out)), { recursive: true });
+    writeFileSync(join(OUT, page.out), template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]));
+  }
+}
+
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
@@ -90,6 +161,7 @@ function pagePath(file) {
 const projects = loadProjects();
 rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true, filter: (p) => !p.split(sep).includes('partials') });
+buildLegal();
 
 const assets = [join('assets', 'css', 'style.css'), join('assets', 'js', 'main.js')].map(fingerprint);
 const partials = Object.fromEntries(['header', 'footer'].map((n) => [n, readFileSync(join(SRC, 'partials', `${n}.html`), 'utf8').trim()]));
